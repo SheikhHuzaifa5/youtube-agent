@@ -1,5 +1,37 @@
 # Flow with Huzaifa — YouTube Agent
 
+## Browser edition (recommended; no installation)
+
+Open `index.html` in Chrome or Edge. Download the updated repository ZIP or use the **Download raw file** button on GitHub, then open the saved HTML file in your browser. No Python, Node.js, Ollama, FFmpeg or paid API account is required.
+
+For a hosted browser link, enable GitHub Pages under **Settings → Pages → Deploy from a branch → main → /(root)**. The public site will be available after GitHub completes deployment. Publishing is optional: the downloaded file also runs in a browser.
+
+### Free browser workflow
+
+1. Select Shorts (9:16) or Long (16:9) and enter an on-niche topic in English.
+2. Search public GitHub projects and open the linked official documentation; add reviewed facts and source URLs. If search is rate limited, use manual research notes.
+3. Generate an editable storyboard. The instant draft is template-based, not generative AI. Optional on-device browser AI or SmolLM2 runs without per-request fees, but requires supported hardware and initial model downloads; review and expand the output.
+4. Review the script. Use Kokoro to generate English narration (model downloaded from Hugging Face, processed locally), or upload your own WAV/MP3/OGG audio. The browser speech preview is not exportable.
+5. Add optional owned/licensed tutorial screenshots and review image permissions. Original animated graphics and chunk-based captions are built in.
+6. Render with the browser's MediaRecorder (MP4 where supported, otherwise WebM). Keep the tab visible. Rendering takes roughly the narration duration. Download the video, WAV, SRT, thumbnail and publishing metadata.
+7. Review and upload manually. The agent never auto-publishes.
+
+### Constraints
+
+- Internet access is needed for live research and first-time model/runtime downloads. GitHub unauthenticated request limits, CDN availability, browser support, device memory, and CPU speed can still affect operation. For weak hardware use instant draft and uploaded audio.
+- The local AI model download is approximately 400 MB plus runtime; Kokoro q8 also requires a model download. No paid API is mandatory; neither unlimited external service availability nor exact video duration is guaranteed.
+- Research is repository descriptions and reference links, not automatic full-page web verification or trend analysis. Approximate captions are not word-aligned ASR. Script templates and small models require editorial review; animations are motion graphics, not cinematic AI footage.
+- All uploaded assets and rendered media stay in the browser; only draft text is stored in local browser storage (where supported). Model files use browser caches where available. Do not paste credentials into scripts or research notes.
+- The original Python edition remains intact below.
+
+### Browser implementation checks
+
+JavaScript syntax and mock-based checks passed for the niche filter, source collection, both storyboard formats, metadata, canvas dimensions, AI JSON parser and SRT timestamps. Actual external model download, narration inference and browser video recording still require a live Chrome/Edge test.
+
+---
+
+## Original Python edition
+
 An English-first, local-first YouTube production assistant for this channel's niche:
 
 - AI agents
