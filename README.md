@@ -7,6 +7,16 @@ Open `index.html` in Chrome or Edge. Download the updated repository ZIP or use 
 For a hosted browser link, enable GitHub Pages under **Settings → Pages → Deploy from a branch → main → /(root)**. The public site will be available after GitHub completes deployment. Publishing is optional: the downloaded file also runs in a browser.
 
 
+### v1.3: AI classroom video production
+
+The Production preview includes three original, browser-rendered visual styles:
+
+- **AI Teacher · cinematic virtual classroom:** an embedded AI-generated presenter photograph with camera motion, lighting, and an animated lesson board. This is a photo-based virtual presenter, not a photoreal lip-synced talking head.
+- **Animated teacher · classroom explainer:** an illustrated presenter with blinking, gestures and audio-reactive mouth animation (not phoneme-level lip sync).
+- **Motion graphics only:** animated workflow nodes, comparisons, steps and key points without a presenter.
+
+AI scripts now include scene-specific board types and editable visual labels; existing drafts can use generated defaults. Click **Play motion preview** before rendering. Scene transitions, animated captions, and the chosen visuals are included in both vertical Shorts and landscape long videos. The classroom image is embedded in the HTML, so there is no separate image download, new API, or paid service for video visuals.
+
 ### v1.2: Online AI for slower computers
 
 The downloaded HTML now includes optional **Gemini 3.5 Flash-Lite** script generation and **Gemini 3.8 Flash-Lite TTS** narration. Create your own key in [Google AI Studio](https://aistudio.google.com/api-keys), use only an eligible free-tier project without paid billing, enter the key into the local app, and select Online AI. Google may use free-tier prompts to improve products; do not include sensitive information. The key is sent directly to Google's API and is not stored in the project or draft. The free tier is subject to account eligibility, rate limits and model availability; the app cannot verify billing status. For manual fallback, paste an English script into the import panel, or use Instant free draft. Local AI uses a cancellable background worker, but worker initialization and large model downloads may still fail in some browsers. The online endpoints and import logic passed mock-based tests; live inference needs the user's eligible API key to test.
@@ -17,7 +27,7 @@ The downloaded HTML now includes optional **Gemini 3.5 Flash-Lite** script gener
 2. Search public GitHub projects and open the linked official documentation; add reviewed facts and source URLs. If search is rate limited, use manual research notes.
 3. Generate an editable storyboard. The instant draft is template-based, not generative AI. Optional on-device browser AI or SmolLM2 runs without per-request fees, but requires supported hardware and initial model downloads; review and expand the output.
 4. Review the script. Use Kokoro to generate English narration (model downloaded from Hugging Face, processed locally), or upload your own WAV/MP3/OGG audio. The browser speech preview is not exportable.
-5. Add optional owned/licensed tutorial screenshots and review image permissions. Original animated graphics and chunk-based captions are built in.
+5. Add optional owned/licensed tutorial screenshots and review image permissions. Select a visual style, review the editable board labels, and play the motion preview. Original animated graphics and chunk-based captions are built in.
 6. Render with the browser's MediaRecorder (MP4 where supported, otherwise WebM). Keep the tab visible. Rendering takes roughly the narration duration. Download the video, WAV, SRT, thumbnail and publishing metadata.
 7. Review and upload manually. The agent never auto-publishes.
 
@@ -25,13 +35,13 @@ The downloaded HTML now includes optional **Gemini 3.5 Flash-Lite** script gener
 
 - Internet access is needed for live research and first-time model/runtime downloads. GitHub unauthenticated request limits, CDN availability, browser support, device memory, and CPU speed can still affect operation. For weak hardware use instant draft and uploaded audio.
 - The local AI model download is approximately 400 MB plus runtime; Kokoro q8 also requires a model download. No paid API is mandatory; neither unlimited external service availability nor exact video duration is guaranteed.
-- Research is repository descriptions and reference links, not automatic full-page web verification or trend analysis. Approximate captions are not word-aligned ASR. Script templates and small models require editorial review; animations are motion graphics, not cinematic AI footage.
+- Research is repository descriptions and reference links, not automatic full-page web verification or trend analysis. Approximate captions are not word-aligned ASR. Script templates and small models require editorial review; animations use generated still imagery and motion graphics, not fully generated live-action AI footage.
 - All uploaded assets and rendered media stay in the browser; only draft text is stored in local browser storage (where supported). Model files use browser caches where available. Do not paste credentials into scripts or research notes.
 - The original Python edition remains intact below.
 
 ### Browser implementation checks
 
-JavaScript syntax and mock-based checks passed for the niche filter, source collection, both storyboard formats, metadata, canvas dimensions, AI JSON parser and SRT timestamps. Actual external model download, narration inference and browser video recording still require a live Chrome/Edge test.
+JavaScript syntax and mock-based checks passed for the niche filter, source collection, both storyboard formats, metadata, canvas dimensions, AI JSON parser and SRT timestamps. Additional canvas-frame tests passed for the photo classroom in both orientations, animated teacher, graphics-only style and scene transitions. Actual external model download, narration inference and browser video recording still require a live Chrome/Edge test.
 
 ---
 
