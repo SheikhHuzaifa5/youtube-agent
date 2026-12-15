@@ -1,36 +1,79 @@
-# YouTube Agent
+# Flow with Huzaifa — YouTube Agent
 
-**Flow with Huzaifa** — a channel-focused agent for YouTube Shorts and long-form videos.
+An English-first, local-first YouTube production assistant for this channel's niche:
 
-## Channel configuration
+- AI agents
+- AI automation
+- No-code workflows
+- Practical AI projects
+- Free AI tools
+- Workflow integrations
 
-The agent's content identity and restrictions are defined in [config/channel.json](config/channel.json).
+It supports **YouTube Shorts (9:16)** and **long-form videos (16:9)**.
 
-- Primary language: **English**
-- Niche: **AI automation, AI agents, no-code workflows, and practical AI projects**
-- Shorts: quick tips, tool demonstrations, automation tricks, and concise tutorials (9:16).
-- Long-form: detailed step-by-step tutorials, complete projects, and in-depth workflow explanations (16:9).
+## MVP features
 
-The agent should reject topics unrelated to the channel niche. It should verify sources, distinguish genuinely free/open-source tools from paid or limited free tiers, and require human review before publishing.
+1. Topic research using the `ddgs` search package (no paid search API key).
+2. English script drafting through a local Ollama model.
+3. Channel-niche guardrails in the script prompt.
+4. Offline voice-over using installed system voices through `pyttsx3`.
+5. Slideshow-style MP4 rendering from images you upload, using FFmpeg.
+6. Draft SRT subtitles with approximate timing.
+7. Downloadable script, MP4, and subtitle files.
 
-## Content pillars
+This is an initial MVP, not a fully autonomous video studio. It does not yet generate cinematic footage, guarantee word-level subtitle sync, create thumbnails, or publish directly to YouTube.
 
-1. AI agents
-2. AI automation
-3. No-code workflows
-4. Practical AI projects
-5. Free AI tools
-6. Workflow integrations
+## Requirements
 
-## Production formats
+- Windows, macOS, or Linux
+- Python 3.10+
+- FFmpeg (including FFprobe) installed and available on PATH
+- Ollama installed and running locally
 
-Both Shorts and long-form videos use English by default. Research, scripts, voice-over, visuals, subtitles, metadata, and thumbnails should all stay aligned with the channel identity.
+Download a small model, for example:
 
-## Safety and quality rules
+```bash
+ollama pull llama3.2:3b
+```
 
-- Prefer official documentation, primary sources, and original repositories.
-- Never invent facts, statistics, citations, features, or pricing.
-- Check current free-plan limits before describing a tool as free.
-- Use only original, licensed, or permission-cleared media.
-- Require script and source review before publication.
-- Automatic publishing is disabled by default.
+## Windows setup
+
+Open PowerShell in the repository folder:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Or run `launch.bat` after installing Python, FFmpeg, and Ollama.
+
+## Workflow
+
+1. Choose Shorts or long-form.
+2. Enter a topic that fits Flow with Huzaifa.
+3. Research the topic and inspect the source links.
+4. Generate an English script with Ollama.
+5. Review facts and edit the script.
+6. Create offline narration.
+7. Upload your own or licensed images.
+8. Render and download the MP4 draft and approximate SRT captions.
+
+## Important limitations and safety
+
+- Search snippets are research leads, not verified facts. Open primary sources before publishing.
+- Verify current tool pricing and free-tier limits.
+- Use only media you own or have permission/a suitable license to use.
+- Review every script, source, narration, and export before publishing.
+- No automatic publishing is enabled.
+- Subtitle timing is estimated; use a speech-alignment tool in a later version for accurate captions.
+
+## Project layout
+
+- `app.py` — Streamlit application
+- `config/channel.json` — channel identity, language, niche and content guardrails
+- `requirements.txt` — Python dependencies
+- `launch.bat` — Windows launcher
+
+Version 0.1 — first usable MVP.
