@@ -6,6 +6,11 @@ Open `index.html` in Chrome or Edge. Download the updated repository ZIP or use 
 
 For a hosted browser link, enable GitHub Pages under **Settings → Pages → Deploy from a branch → main → /(root)**. The public site will be available after GitHub completes deployment. Publishing is optional: the downloaded file also runs in a browser.
 
+
+### v1.2: Online AI for slower computers
+
+The downloaded HTML now includes optional **Gemini 3.5 Flash-Lite** script generation and **Gemini 3.8 Flash-Lite TTS** narration. Create your own key in [Google AI Studio](https://aistudio.google.com/api-keys), use only an eligible free-tier project without paid billing, enter the key into the local app, and select Online AI. Google may use free-tier prompts to improve products; do not include sensitive information. The key is sent directly to Google's API and is not stored in the project or draft. The free tier is subject to account eligibility, rate limits and model availability; the app cannot verify billing status. For manual fallback, paste an English script into the import panel, or use Instant free draft. Local AI uses a cancellable background worker, but worker initialization and large model downloads may still fail in some browsers. The online endpoints and import logic passed mock-based tests; live inference needs the user's eligible API key to test.
+
 ### Free browser workflow
 
 1. Select Shorts (9:16) or Long (16:9) and enter an on-niche topic in English.
