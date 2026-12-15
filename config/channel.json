@@ -1,0 +1,61 @@
+{
+  "channel": {
+    "name": "Flow with Huzaifa",
+    "handle": "@flowwithhuzaifa",
+    "primary_language": "English",
+    "audience": "Global English-speaking audience",
+    "niche": "AI automation, AI agents, no-code workflows, and practical AI projects",
+    "channel_promise": "Teach viewers to build real AI automations and agents step by step."
+  },
+  "content_pillars": [
+    "AI agents: concepts, setup, building, and practical demonstrations",
+    "AI automation: automate repetitive personal and business tasks",
+    "No-code workflows: build and connect workflows without writing code",
+    "Practical AI projects: complete, reproducible, real-world builds",
+    "Free AI tools: tutorials, setup guides, and honest comparisons",
+    "Workflow integrations: connect tools into useful end-to-end systems"
+  ],
+  "formats": {
+    "shorts": {
+      "aspect_ratio": "9:16",
+      "purpose": "Quick, useful AI tips, tool demonstrations, automation tricks, and concise tutorials",
+      "default_language": "English"
+    },
+    "long_form": {
+      "aspect_ratio": "16:9",
+      "purpose": "Detailed step-by-step tutorials, complete projects, and in-depth workflow explanations",
+      "default_language": "English"
+    }
+  },
+  "allowed_topic_rule": "Create content only when the topic directly supports at least one content pillar and the channel promise.",
+  "excluded_topics": [
+    "Gaming and entertainment unrelated to AI automation",
+    "Celebrity news and gossip",
+    "General facts or motivation unrelated to AI",
+    "Unrelated product reviews, lifestyle, and daily vlogs",
+    "Any topic outside AI agents, AI automation, no-code workflows, practical AI projects, free AI tools, or workflow integrations"
+  ],
+  "research_rules": [
+    "Prefer official documentation, original project repositories, and primary sources.",
+    "Verify important claims with more than one credible source when possible.",
+    "Never invent benchmarks, features, pricing, release dates, or citations.",
+    "Clearly distinguish free, open-source, free-tier, and paid features.",
+    "Check whether a tool is still available and whether its free usage has limitations.",
+    "Include source URLs in research notes and video descriptions when appropriate."
+  ],
+  "production_rules": [
+    "Write scripts and metadata in English by default.",
+    "Use clear beginner-friendly explanations and practical demonstrations.",
+    "For long-form videos, provide a logical structure, chapters, examples, and a complete walkthrough.",
+    "For Shorts, start with a strong hook and focus on one useful takeaway.",
+    "Do not recommend tools as free unless their current free availability is verified.",
+    "Respect copyright and use only original, licensed, or permission-cleared media."
+  ],
+  "agent_guardrails": {
+    "auto_publish": false,
+    "require_script_review": true,
+    "require_source_review": true,
+    "require_media_license_check": true,
+    "off_niche_generation": false
+  }
+}
